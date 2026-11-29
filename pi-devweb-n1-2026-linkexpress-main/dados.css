@@ -1,0 +1,47 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #dca6f5;
+    padding: 20px;
+    margin: 0;
+}
+
+h1 {
+    color: #000000;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.container-graficos {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.grafico {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    flex: 1;
+    min-width: 250px;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+
+.grafico h2 {
+    text-align: center;
+    font-size: 18px;
+}
+
+@media (max-width: 850px) {
+    .container-graficos {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .grafico {
+        width: 100%;
+        max-width: 600px;
+    }
+}
