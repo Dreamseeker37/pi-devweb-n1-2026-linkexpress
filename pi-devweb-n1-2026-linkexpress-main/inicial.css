@@ -1,0 +1,806 @@
+
+/* =================================
+   IDENTIDADE VISUAL
+================================= */
+
+:root {
+    --roxo: #542477;
+    --roxo-escuro: #35104F;
+    --roxo-hover: #71399C;
+    --preto: #171717;
+    --branco: #FFFFFF;
+    --cinza: #666666;
+    --fundo-cinza: #F5F3F7;
+    --fundo-lilas: #F3EAF9;
+}
+
+
+/* =================================
+   CONFIGURAÇÕES GERAIS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--branco);
+    color: var(--preto);
+}
+
+
+/* =================================
+   NAVBAR
+================================= */
+
+.header {
+    position: fixed;
+    top: 15px;
+    left: 2%;
+    width: 96%;
+    z-index: 1000;
+
+    background-color: var(--roxo-escuro);
+
+    border-radius: 25px;
+
+    box-shadow: 0 8px 25px
+    rgba(53, 16, 79, 0.25);
+}
+
+/* CONTAINER DA NAVBAR */
+
+.header .navbar.container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+
+    min-height: 90px;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 35px;
+}
+
+/* LOGOTIPO */
+
+.header .logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 75px;
+    height: 75px;
+
+    margin-right: auto;
+    flex-shrink: 0;
+}
+
+.header .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    /* Deixa o logotipo branco */
+    filter: brightness(0) invert(1);
+}
+
+/* MENU */
+
+.header .menu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    list-style: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+}
+
+.header .menu a {
+    display: block;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 15px;
+
+    padding: 14px 22px;
+
+    border-radius: 30px;
+    border: 1px solid transparent;
+
+    transition: all 0.3s;
+}
+
+/* EFEITO HOVER */
+
+.header .menu a:hover {
+    background-color: var(--roxo);
+    border-color: var(--roxo-hover);
+    color: white;
+}
+
+/* ITEM ATIVO */
+
+.header .menu a.ativo {
+    background-color: var(--roxo-hover);
+    border-color: var(--roxo-hover);
+
+    color: white;
+    font-weight: 600;
+}
+
+
+/* =================================
+   SEÇÃO PRINCIPAL - HERO
+================================= */
+
+.hero {
+    min-height: 620px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 120px 20px 80px;
+}
+
+/* SUBTÍTULOS */
+
+.subtitulo {
+    display: block;
+
+    color: var(--roxo);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+/* TÍTULO PRINCIPAL */
+
+.hero h1 {
+    max-width: 850px;
+
+    font-size: clamp(38px, 5vw, 68px);
+    font-weight: 500;
+
+    line-height: 1.12;
+    margin-bottom: 25px;
+}
+
+/* DESCRIÇÃO */
+
+.hero p {
+    max-width: 520px;
+
+    font-size: 17px;
+    line-height: 1.7;
+
+    color: var(--cinza);
+    margin-bottom: 30px;
+}
+
+/* BOTÕES */
+
+.hero-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 25px;
+}
+
+.botao-principal {
+    background-color: var(--roxo);
+    color: var(--branco);
+
+    padding: 15px 25px;
+
+    border-radius: 30px;
+    text-decoration: none;
+
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.botao-principal:hover {
+    background-color: var(--roxo-hover);
+}
+
+.link-secundario {
+    color: var(--preto);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.link-secundario:hover {
+    color: var(--roxo);
+}
+
+
+/* =================================
+   IMAGEM DE DESTAQUE
+================================= */
+
+.imagem-destaque {
+    width: 100%;
+    padding: 0 5%;
+}
+
+.imagem-destaque img {
+    width: 100%;
+    height: 460px;
+
+    object-fit: cover;
+    display: block;
+
+    border-radius: 5px;
+}
+
+
+/* =================================
+   SEÇÃO SOBRE NÓS
+================================= */
+
+.sobre {
+    padding: 120px 8%;
+    background-color: var(--branco);
+}
+
+.sobre-conteudo {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+
+    align-items: center;
+}
+
+.sobre-titulo h2 {
+    font-size: 46px;
+    font-weight: 500;
+
+    line-height: 1.2;
+    max-width: 500px;
+
+    margin-top: 20px;
+}
+
+.sobre-texto {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.sobre-card {
+    background-color: var(--fundo-lilas);
+
+    padding: 40px;
+    border-radius: 25px;
+
+    border: 1px solid #E5D9EF;
+
+    box-shadow: 0 8px 25px
+    rgba(84, 36, 119, 0.08);
+
+    width: 100%;
+    max-width: 600px;
+}
+
+.sobre-card p {
+    color: var(--preto);
+
+    font-size: 27px;
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+}
+
+.sobre-card p:last-child {
+    margin-bottom: 0;
+}
+
+.sobre-link {
+    color: var(--roxo);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.sobre-link:hover {
+    color: var(--roxo-hover);
+}
+
+
+/* =================================
+   SEÇÃO SERVIÇOS
+================================= */
+
+.servicos {
+    padding: 120px 8%;
+
+    background-color: var(--fundo-lilas);
+    text-align: center;
+}
+
+.servicos h2 {
+    font-size: 46px;
+    font-weight: 500;
+
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.servicos p {
+    color: var(--cinza);
+
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.servicos-descricao {
+    max-width: 650px;
+    margin: 0 auto 60px;
+}
+
+/* CARDS DOS SERVIÇOS */
+
+.servicos-lista {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.servico-item {
+    background-color: white;
+
+    padding: 40px;
+    border-radius: 25px;
+
+    text-align: left;
+
+    border: 1px solid #E5D9EF;
+
+    box-shadow: 0 8px 25px
+    rgba(84, 36, 119, 0.08);
+
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.servico-item:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 12px 30px
+    rgba(84, 36, 119, 0.13);
+}
+
+.servico-icone {
+    font-size: 35px;
+    color: var(--roxo);
+    margin-bottom: 20px;
+}
+
+.servico-item h3 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.servico-item .preco {
+    font-size: 30px;
+    font-weight: bold;
+
+    color: var(--roxo);
+    margin-bottom: 20px;
+}
+
+.servico-item p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.servico-item span {
+    color: var(--roxo);
+    font-size: 14px;
+}
+
+/* ÁREA DE ATENDIMENTO */
+
+.area-atendimento {
+    background-color: white;
+
+    max-width: 1000px;
+    margin: 35px auto 0;
+
+    padding: 35px;
+    border-radius: 25px;
+
+    border: 1px solid #E5D9EF;
+    text-align: left;
+}
+
+.area-atendimento h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.area-atendimento p {
+    color: var(--cinza);
+    line-height: 1.8;
+}
+
+
+/* =================================
+   SEÇÃO SUSTENTABILIDADE
+================================= */
+
+.sustentabilidade {
+    padding: 120px 8%;
+    background-color: var(--fundo-lilas);
+}
+
+.sustentabilidade-conteudo {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+
+    align-items: center;
+
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* LADO ESQUERDO */
+
+.sustentabilidade-intro h2 {
+    font-size: 46px;
+    font-weight: 500;
+
+    line-height: 1.2;
+    margin-bottom: 35px;
+}
+
+.impacto-destaque {
+    background-color: var(--roxo);
+    color: white;
+
+    padding: 25px;
+    border-radius: 20px;
+
+    margin-bottom: 30px;
+}
+
+.impacto-destaque strong {
+    display: block;
+    font-size: 45px;
+}
+
+.impacto-destaque p {
+    color: white;
+
+    font-size: 16px;
+    margin: 5px 0 0;
+
+    line-height: 1.6;
+}
+
+.sustentabilidade-intro h3 {
+    font-size: 20px;
+    line-height: 1.5;
+
+    color: var(--roxo);
+}
+
+/* CARD DIREITO */
+
+.sustentabilidade-card {
+    background-color: white;
+
+    padding: 45px;
+    border-radius: 25px;
+
+    border: 1px solid #E5D9EF;
+
+    box-shadow: 0 8px 25px
+    rgba(84, 36, 119, 0.08);
+}
+
+.sustentabilidade-card h3 {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.sustentabilidade-card p {
+    color: var(--cinza);
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+}
+
+/* DESTAQUE CO2 */
+
+.carbono-destaque {
+    background-color: var(--fundo-lilas);
+
+    border-radius: 15px;
+    padding: 20px;
+
+    margin: 25px 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.carbono-destaque strong {
+    color: var(--roxo);
+    font-size: 32px;
+}
+
+.carbono-destaque span {
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+
+/* =================================
+   LOCALIZAÇÃO E MAPAS
+================================= */
+
+footer {
+    background-color: var(--fundo-lilas);
+
+    padding: 100px 8%;
+
+    display: flex;
+    justify-content: center;
+}
+
+.localizacao {
+    width: 100%;
+    text-align: center;
+}
+
+.localizacao h2 {
+    font-size: 42px;
+    font-weight: 500;
+
+    margin-bottom: 20px;
+}
+
+.localizacao-descricao {
+    color: var(--cinza);
+
+    font-size: 17px;
+    margin-bottom: 55px;
+}
+
+/* CARDS DOS MAPAS */
+
+.mapas-container {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.mapa-card {
+    background-color: white;
+
+    padding: 25px;
+    border-radius: 25px;
+
+    border: 1px solid #E5D9EF;
+
+    box-shadow: 0 8px 25px
+    rgba(84, 36, 119, 0.08);
+
+    text-align: left;
+
+    transition: transform 0.3s;
+}
+
+.mapa-card:hover {
+    transform: translateY(-5px);
+}
+
+.mapa-card h3 {
+    color: var(--roxo);
+
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.mapa-card p {
+    color: var(--preto);
+
+    font-size: 20px;
+    margin-bottom: 20px;
+
+    line-height: 1.6;
+}
+
+.mapa-card iframe {
+    width: 100%;
+    height: 350px;
+
+    border: none;
+    border-radius: 15px;
+}
+
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+/* TABLETS E CELULARES */
+
+@media (max-width: 768px) {
+
+    /* NAVBAR */
+
+    .header {
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        border-radius: 0 0 20px 20px;
+    }
+
+    .header .navbar.container {
+        flex-direction: column;
+        flex-wrap: wrap;
+
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .header .logo {
+        margin: 0 auto;
+    }
+
+    .header .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 5px;
+        margin: 0;
+    }
+
+    .header .menu a {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+
+    /* HERO */
+
+    .hero {
+        min-height: 550px;
+        padding-top: 180px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-acoes {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* IMAGEM */
+
+    .imagem-destaque img {
+        height: 280px;
+    }
+
+    /* SOBRE */
+
+    .sobre {
+        padding: 80px 8%;
+    }
+
+    .sobre-conteudo {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .sobre-titulo h2 {
+        font-size: 36px;
+    }
+
+    .sobre-card p {
+        font-size: 20px;
+    }
+
+    /* SERVIÇOS */
+
+    .servicos {
+        padding: 80px 8%;
+    }
+
+    .servicos-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .servico-item {
+        padding: 30px;
+    }
+
+    .servicos h2 {
+        font-size: 36px;
+    }
+
+    .area-atendimento {
+        padding: 25px;
+    }
+
+    /* SUSTENTABILIDADE */
+
+    .sustentabilidade {
+        padding: 80px 8%;
+    }
+
+    .sustentabilidade-conteudo {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .sustentabilidade-intro h2 {
+        font-size: 36px;
+    }
+
+    .sustentabilidade-card {
+        padding: 25px;
+    }
+
+    /* MAPAS */
+
+    footer {
+        padding: 70px 5%;
+    }
+
+    .localizacao h2 {
+        font-size: 32px;
+    }
+
+    .mapas-container {
+        grid-template-columns: 1fr;
+    }
+
+    .mapa-card iframe {
+        height: 300px;
+    }
+
+}
