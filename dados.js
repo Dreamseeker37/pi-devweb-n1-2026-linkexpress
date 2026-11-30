@@ -43,6 +43,6 @@ new Chart(document.getElementById("graficoKm"), {
   });
   
   options: {
-    responsive: true,
+    responsive: true;
     maintainAspectRatio: true
   }

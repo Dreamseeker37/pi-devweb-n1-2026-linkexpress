@@ -1,122 +1,198 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Balanço Mensal</title>
 
-    <link rel="stylesheet" href="dados.js">
-    <!-- Biblioteca Chart.js -->
+    <title>Balanço Mensal - Giro Sustentável</title>
+
+    <link rel="stylesheet" href="dados.css">
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f0;
-            padding: 20px;
-        }
-
-        h1 {
-            color: #24543b;
-        }
-
-        .grafico {
-            background: white;
-            padding: 20px;
-            margin-bottom: 25px;
-            border-radius: 12px;
-            max-width: 800px;
-        }
-    </style>
 </head>
 
 <body>
 
-    <h1>Balanço Mensal</h1>
+    <main class="pagina-dados">
 
-    <div class="grafico">
-        <h2>KM percorridos</h2>
-        <canvas id="graficoKm"></canvas>
-    </div>
+        <!-- ELEMENTOS DECORATIVOS -->
+        <div class="decoracao folha folha-1"></div>
+        <div class="decoracao folha folha-2"></div>
+        <div class="decoracao folha folha-3"></div>
+        <div class="decoracao circulo"></div>
 
-    <div class="grafico">
-        <h2>Entregas realizadas</h2>
-        <canvas id="graficoEntregas"></canvas>
-    </div>
+        <!-- CABEÇALHO -->
 
-    <div class="grafico">
-        <h2>Economia de CO₂</h2>
-        <canvas id="graficoCo2"></canvas>
-    </div>
+        <header class="cabecalho-dados">
+
+            <span class="subtitulo">GIRO SUSTENTÁVEL</span>
+
+            <h1>Balanço Mensal</h1>
+
+            <p>
+                Acompanhe nossos resultados e o impacto
+                das nossas entregas sustentáveis.
+            </p>
+
+        </header>
+
+
+        <!-- PRIMEIROS GRÁFICOS -->
+
+        <section class="container-graficos">
+
+            <div class="grafico">
+
+                <h2>Quilômetros percorridos</h2>
+
+                <canvas id="graficoKm"></canvas>
+
+            </div>
+
+
+            <div class="grafico">
+
+                <h2>Entregas realizadas</h2>
+
+                <canvas id="graficoEntregas"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- GRÁFICO DE CO2 -->
+
+        <section class="grafico-co2">
+
+            <div class="grafico">
+
+                <h2>Economia de CO₂</h2>
+
+                <canvas id="graficoCo2"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- RODAPÉ -->
+
+        <footer class="rodape-dados">
+
+            <a href="index.html" class="botao-voltar">
+                <span>←</span>
+                Voltar ao início
+            </a>
+
+            <img
+                src="https://cdn.myportfolio.com/e699b791-314e-4f64-afde-c48d5f84219c/acb348af-e61f-448b-9ea8-5cd194cc4d20_rwc_0x0x793x566x4096.png?h=e8a5669d7eaa4cce18befd079fadf47c"
+                alt="Logo Giro Sustentável"
+                class="logo-voltar">
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT DOS GRÁFICOS -->
 
     <script>
 
         // MESES
+
         const meses = [
-            "Janeiro",
-            "Fevereiro",
-            "Março",
-            "Abril",
-            "Maio",
-            "Junho",
-            "Julho",
-            "Agosto",
-            "Setembro",
+            "Janeiro", "Fevereiro", "Março",
+            "Abril", "Maio", "Junho",
+            "Julho", "Agosto", "Setembro",
             "Outubro"
         ];
 
-        // SEUS DADOS
-        const km = [12061, 11141, 9455, 9913, 9360, 8669, 10635, 10079, 10868, 9706];
 
-        const entregas = [1558, 1930, 2147, 2312, 2706, 2378, 1909, 2349, 2466, 2615];
+        // DADOS ORIGINAIS
 
-        const co2 = [2.6, 2.4, 2, 2.16, 2.04, 1.89, 2.31, 2.19, 2.36, 2.11];
+        const km = [
+            12061, 11141, 9455, 9913, 9360,
+            8669, 10635, 10079, 10868, 9706
+        ];
+
+        const entregas = [
+            1558, 1930, 2147, 2312, 2706,
+            2378, 1909, 2349, 2466, 2615
+        ];
+
+        const co2 = [
+            2.6, 2.4, 2, 2.16, 2.04,
+            1.89, 2.31, 2.19, 2.36, 2.11
+        ];
+
+
+        // CONFIGURAÇÕES GERAIS
+
+        const configuracao = {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: "top"
+                }
+            }
+        };
 
 
         // GRÁFICO DE KM
+
         new Chart(document.getElementById("graficoKm"), {
+
             type: "bar",
 
             data: {
                 labels: meses,
 
                 datasets: [{
-                    label: "KM percorridos",
+                    label: "Quilômetros percorridos",
                     data: km,
-                    backgroundColor: "#39965b"
+                    backgroundColor: "#39965b",
+                    borderRadius: 6
                 }]
             },
 
-            options: {
-                responsive: true
-            }
+            options: configuracao
+
         });
 
 
         // GRÁFICO DE ENTREGAS
+
         new Chart(document.getElementById("graficoEntregas"), {
+
             type: "line",
 
             data: {
                 labels: meses,
 
                 datasets: [{
-                    label: "Entregas",
+                    label: "Entregas realizadas",
                     data: entregas,
-                    borderColor: "#3478c5",
-                    backgroundColor: "#3478c5",
+                    borderColor: "#71399C",
+                    backgroundColor: "rgba(113, 57, 156, 0.15)",
+                    fill: true,
                     tension: 0.3
                 }]
             },
 
-            options: {
-                responsive: true
-            }
+            options: configuracao
+
         });
 
 
         // GRÁFICO DE CO2
+
         new Chart(document.getElementById("graficoCo2"), {
+
             type: "bar",
 
             data: {
@@ -125,13 +201,13 @@
                 datasets: [{
                     label: "CO₂ economizado (kg)",
                     data: co2,
-                    backgroundColor: "#80b95c"
+                    backgroundColor: "#80b95c",
+                    borderRadius: 6
                 }]
             },
 
-            options: {
-                responsive: true
-            }
+            options: configuracao
+
         });
 
     </script>
