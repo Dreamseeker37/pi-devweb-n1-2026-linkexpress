@@ -152,6 +152,9 @@ body {
 ================================= */
 
 .hero {
+    position: relative;
+
+    width: 100%;
     min-height: 620px;
 
     display: flex;
@@ -164,7 +167,26 @@ body {
     padding: 120px 20px 80px;
 }
 
+.hero img {
+    width: 100%;
+
+    position: absolute;
+    z-index: -1;
+}
+
 /* SUBTÍTULOS */
+
+.subtitulohero {
+    display: block;
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
 
 .subtitulo {
     display: block;
@@ -181,6 +203,8 @@ body {
 /* TÍTULO PRINCIPAL */
 
 .hero h1 {
+    color: white;
+
     max-width: 850px;
 
     font-size: clamp(38px, 5vw, 68px);
@@ -193,12 +217,12 @@ body {
 /* DESCRIÇÃO */
 
 .hero p {
+    color: white;
     max-width: 520px;
 
     font-size: 17px;
     line-height: 1.7;
 
-    color: var(--cinza);
     margin-bottom: 30px;
 }
 
