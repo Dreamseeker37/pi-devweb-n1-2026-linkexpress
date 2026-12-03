@@ -297,3 +297,22 @@ body {
     }
 
 }
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.pagina-dados,
+.container-graficos,
+.grafico,
+.grafico-co2 {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.container-graficos canvas {
+    max-width: 100% !important;
+}
